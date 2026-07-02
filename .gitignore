@@ -1,0 +1,11 @@
+node_modules/
+dist/
+renders/
+tmp/
+captures/
+.DS_Store
+
+# Bring your own audio — see README. Everything under public/ except the
+# placeholder is left for you to fill in and is not tracked by default.
+public/*
+!public/.gitkeep

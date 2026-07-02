@@ -1,0 +1,22 @@
+reelengine
+Copyright 2026 reelengine contributors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Portions of `src/effects/effects.tsx`, `src/effects/Shader.tsx`,
+`src/effects/transitions.tsx`, `src/effects/KineticText.tsx`,
+`src/effects/three-helpers.tsx`, and `src/effects/Scene3D.tsx` are carried
+over unmodified from an Apache-2.0-licensed motion-graphics engine
+(originally "Configure Motion", Copyright 2026 Configure). They were already
+generic, brand-free library code with no product-specific content, so they
+are reused here as permitted by the Apache License, Version 2.0.
+
+All other code in this repository — the shot list, capture routes, director
+board, render pipeline, and demo scenes (`CrazyEffectsScene.tsx`,
+`KineticTypeScene.tsx`, `ThreeDScene.tsx`, `TransitionsDemoScene.tsx`,
+`TitleCard.tsx`, `finish.tsx`) — is original work written for this project.
+
+No proprietary product code, vendored components, brand assets, client
+content, or media files from any prior project are included here. Nothing
+under `public/` is tracked except a placeholder; bring your own assets (see
+README).
