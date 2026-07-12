@@ -8,7 +8,14 @@ import { Shader } from './Shader';
 export const ThreeDScene = ({ frame }: { frame: number }) => (
   <div
     className="scene-root three-d-scene"
-    style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#03050c', display: 'grid', placeItems: 'center' }}
+    style={{
+      position: 'absolute',
+      inset: 0,
+      overflow: 'hidden',
+      background: '#03050c',
+      display: 'grid',
+      placeItems: 'center',
+    }}
   >
     <style>{launchFontCss}</style>
 
@@ -24,7 +31,13 @@ export const ThreeDScene = ({ frame }: { frame: number }) => (
           start={4}
           stagger={3}
           charDuration={12}
-          style={{ fontFamily: 'var(--launch-font-display)', fontSize: 280, fontWeight: 800, letterSpacing: '0.04em', color: '#ffffff' }}
+          style={{
+            fontFamily: 'var(--launch-font-display)',
+            fontSize: 280,
+            fontWeight: 800,
+            letterSpacing: '0.04em',
+            color: '#ffffff',
+          }}
         />
       </Glow>
     </div>

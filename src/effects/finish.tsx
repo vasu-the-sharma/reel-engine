@@ -31,7 +31,10 @@ export const CinematicGrade = ({
           mixBlendMode: 'multiply',
         }}
       />
-      <svg aria-hidden style={{ ...layer, width: '100%', height: '100%', opacity: grain, mixBlendMode: 'overlay' }}>
+      <svg
+        aria-hidden
+        style={{ ...layer, width: '100%', height: '100%', opacity: grain, mixBlendMode: 'overlay' }}
+      >
         <filter id={id}>
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} stitchTiles="stitch" />
         </filter>

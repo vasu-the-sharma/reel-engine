@@ -75,14 +75,23 @@ export const KineticText = ({
     <span
       className={className}
       aria-label={text}
-      style={{ display: 'inline-block', whiteSpace: 'pre-wrap', perspective: preset === 'flip' ? 1000 : undefined, ...style }}
+      style={{
+        display: 'inline-block',
+        whiteSpace: 'pre-wrap',
+        perspective: preset === 'flip' ? 1000 : undefined,
+        ...style,
+      }}
     >
       {tokens.map((token, index) => {
         if (token.trim() === '') return <span key={index}>{token}</span>;
         const tokenStart = start + index * stagger;
         const t = clamp((frame - tokenStart) / Math.max(1, charDuration));
         return (
-          <span key={index} aria-hidden style={{ display: 'inline-block', ...charStyle(preset, t, frame, tokenStart, index, amplitude) }}>
+          <span
+            key={index}
+            aria-hidden
+            style={{ display: 'inline-block', ...charStyle(preset, t, frame, tokenStart, index, amplitude) }}
+          >
             {token}
           </span>
         );

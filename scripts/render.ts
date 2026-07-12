@@ -40,7 +40,9 @@ const parseFrameRange = (value: string): [number, number] => {
   const start = Number(match[1]);
   const end = Number(match[2]);
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start) {
-    throw new Error(`Invalid --frames value "${value}". Expected non-negative ascending frame numbers.\n\n${usage}`);
+    throw new Error(
+      `Invalid --frames value "${value}". Expected non-negative ascending frame numbers.\n\n${usage}`,
+    );
   }
 
   return [start, end];
@@ -94,14 +96,17 @@ const parseOptions = (): RenderOptions => {
     throw new Error(`Invalid --concurrency value "${options.concurrency}".\n\n${usage}`);
   }
 
-  if (options.sampleSeconds !== null && (!Number.isFinite(options.sampleSeconds) || options.sampleSeconds <= 0)) {
+  if (
+    options.sampleSeconds !== null &&
+    (!Number.isFinite(options.sampleSeconds) || options.sampleSeconds <= 0)
+  ) {
     throw new Error(`Invalid --sample value "${options.sampleSeconds}".\n\n${usage}`);
   }
 
   return options;
 };
 
-const renderProfileForSize = (size: ExportSize): RenderProfile => size === '4k' ? '4k' : '1080p';
+const renderProfileForSize = (size: ExportSize): RenderProfile => (size === '4k' ? '4k' : '1080p');
 
 const fpsForSize = () => 30;
 
@@ -118,9 +123,15 @@ const main = async () => {
   const options = parseOptions();
   const renderProfile = renderProfileForSize(options.size);
   const compositionFps = fpsForSize();
-  const frameRange: [number, number] | null = options.frameRange
-    ?? (options.sampleSeconds === null ? null : [0, Math.max(0, Math.round(options.sampleSeconds * compositionFps) - 1)]);
-  const outputLocation = path.resolve(projectRoot, options.output ?? outputPathForSize(options.size, options.sampleSeconds));
+  const frameRange: [number, number] | null =
+    options.frameRange ??
+    (options.sampleSeconds === null
+      ? null
+      : [0, Math.max(0, Math.round(options.sampleSeconds * compositionFps) - 1)]);
+  const outputLocation = path.resolve(
+    projectRoot,
+    options.output ?? outputPathForSize(options.size, options.sampleSeconds),
+  );
   const entryPoint = path.join(projectRoot, 'src', 'remotion', 'index.ts');
 
   await fs.mkdir(path.dirname(outputLocation), { recursive: true });

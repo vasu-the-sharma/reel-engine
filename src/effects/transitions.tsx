@@ -26,8 +26,19 @@ export type TransitionKind =
   | 'rotate';
 
 export const TRANSITIONS: TransitionKind[] = [
-  'fade', 'slide-left', 'slide-right', 'slide-up', 'slide-down',
-  'zoom-in', 'zoom-out', 'wipe-left', 'wipe-right', 'iris', 'blur', 'glitch-cut', 'rotate',
+  'fade',
+  'slide-left',
+  'slide-right',
+  'slide-up',
+  'slide-down',
+  'zoom-in',
+  'zoom-out',
+  'wipe-left',
+  'wipe-right',
+  'iris',
+  'blur',
+  'glitch-cut',
+  'rotate',
 ];
 
 /** Style for a transition at presence `p` (0 = off-stage/hidden, 1 = fully present). */
@@ -57,7 +68,11 @@ export const transitionStyle = (kind: TransitionKind, p: number, frame = 0): CSS
     case 'blur':
       return { opacity: e, filter: `blur(${(1 - e) * 32}px)` };
     case 'rotate':
-      return { opacity: e, transform: `perspective(1600px) rotateY(${(1 - e) * 72}deg)`, transformOrigin: 'left center' };
+      return {
+        opacity: e,
+        transform: `perspective(1600px) rotateY(${(1 - e) * 72}deg)`,
+        transformOrigin: 'left center',
+      };
     case 'glitch-cut': {
       const rnd = mulberry32(Math.floor(frame) >>> 0);
       const jitter = p > 0.02 && p < 0.98 ? (rnd() * 2 - 1) * 36 * (1 - e) : 0;
@@ -98,7 +113,12 @@ export const ShotEnter = ({
   duration?: number;
   style?: CSSProperties;
 }) => (
-  <TransitionBox presence={clamp((frame - start) / Math.max(1, duration))} type={type} frame={frame} style={style}>
+  <TransitionBox
+    presence={clamp((frame - start) / Math.max(1, duration))}
+    type={type}
+    frame={frame}
+    style={style}
+  >
     {children}
   </TransitionBox>
 );
@@ -119,7 +139,12 @@ export const ShotExit = ({
   duration?: number;
   style?: CSSProperties;
 }) => (
-  <TransitionBox presence={1 - clamp((frame - start) / Math.max(1, duration))} type={type} frame={frame} style={style}>
+  <TransitionBox
+    presence={1 - clamp((frame - start) / Math.max(1, duration))}
+    type={type}
+    frame={frame}
+    style={style}
+  >
     {children}
   </TransitionBox>
 );

@@ -44,7 +44,8 @@ const SyncRender = ({ frame }: { frame: number }) => {
   return null;
 };
 
-const FILL_CANVAS_CSS = '.bx3d-canvas-root > div, .bx3d-canvas-root canvas { width: 100% !important; height: 100% !important; display: block; }';
+const FILL_CANVAS_CSS =
+  '.bx3d-canvas-root > div, .bx3d-canvas-root canvas { width: 100% !important; height: 100% !important; display: block; }';
 
 export const DeterministicCanvas = ({
   frame,

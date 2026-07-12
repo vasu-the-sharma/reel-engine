@@ -83,7 +83,11 @@ export const ShotCapture = () => {
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: '#000' }} data-shot-id={shot.id} data-frame={Math.round(frame)}>
+    <div
+      style={{ position: 'fixed', inset: 0, background: '#000' }}
+      data-shot-id={shot.id}
+      data-frame={Math.round(frame)}
+    >
       {renderShot(shot, Math.round(frame))}
     </div>
   );

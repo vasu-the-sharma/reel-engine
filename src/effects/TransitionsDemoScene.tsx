@@ -2,7 +2,16 @@ import { fontCss as launchFontCss } from '../fonts';
 import { Glow, Grain } from './effects';
 import { ShotEnter, type TransitionKind } from './transitions';
 
-const KINDS: TransitionKind[] = ['slide-left', 'slide-up', 'wipe-right', 'iris', 'zoom-in', 'rotate', 'blur', 'glitch-cut'];
+const KINDS: TransitionKind[] = [
+  'slide-left',
+  'slide-up',
+  'wipe-right',
+  'iris',
+  'zoom-in',
+  'rotate',
+  'blur',
+  'glitch-cut',
+];
 const SEGMENT = 26; // authored frames per transition
 const ENTER = 13;
 export const TRANSITIONS_DEMO_FRAMES = KINDS.length * SEGMENT; // authored

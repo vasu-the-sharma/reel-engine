@@ -55,6 +55,8 @@ npm run studio      # Remotion Studio
 npm run render:1080 # renders/reelengine-1080p.mp4
 npm run render:4k    # renders/reelengine-4k.mp4
 npm run check        # typecheck + production build
+npm run lint          # eslint
+npm run format        # prettier --write
 ```
 
 ## Adding assets

@@ -53,7 +53,10 @@ const formatElapsed = (startedAt: string, completedAt: string | undefined, now: 
 
 export const DirectorBoard = () => {
   const [activeShotId, setActiveShotId] = useState(readInitialShotId);
-  const activeShot = useMemo(() => SHOTS.find((shot) => shot.id === activeShotId) ?? SHOTS[0], [activeShotId]);
+  const activeShot = useMemo(
+    () => SHOTS.find((shot) => shot.id === activeShotId) ?? SHOTS[0],
+    [activeShotId],
+  );
   const activeEndFrame = frameEnd(activeShot);
   const [pipelineJob, setPipelineJob] = useState<PipelineJob | null>(null);
   const [pipelineError, setPipelineError] = useState('');
@@ -63,7 +66,9 @@ export const DirectorBoard = () => {
   const [previewPlaybackSeconds, setPreviewPlaybackSeconds] = useState(0);
   const pipelineIsRunning = pipelineJob?.status === 'running';
   const pipelineStatusLabel = pipelineJob
-    ? (pipelineIsRunning ? pipelineJob.stepLabel || pipelineJob.status : pipelineJob.status)
+    ? pipelineIsRunning
+      ? pipelineJob.stepLabel || pipelineJob.status
+      : pipelineJob.status
     : 'idle';
   const pipelineElapsed = pipelineJob
     ? formatElapsed(pipelineJob.startedAt, pipelineJob.completedAt, pipelineNow)
@@ -74,7 +79,7 @@ export const DirectorBoard = () => {
       const response = await fetch('/__reel-pipeline/status', { cache: 'no-store' });
       if (!response.ok) return;
 
-      const payload = await response.json() as { job: PipelineJob | null };
+      const payload = (await response.json()) as { job: PipelineJob | null };
       setPipelineJob(payload.job);
     } catch {
       // The pipeline API only exists in local dev.
@@ -90,7 +95,7 @@ export const DirectorBoard = () => {
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
       });
-      const payload = await response.json() as { error?: string; job?: PipelineJob };
+      const payload = (await response.json()) as { error?: string; job?: PipelineJob };
 
       if (!response.ok) {
         setPipelineError(payload.error || 'Pipeline job could not start.');
@@ -109,7 +114,7 @@ export const DirectorBoard = () => {
 
     try {
       const response = await fetch('/__reel-pipeline/cancel', { method: 'POST' });
-      const payload = await response.json() as { error?: string; job?: PipelineJob };
+      const payload = (await response.json()) as { error?: string; job?: PipelineJob };
 
       if (!response.ok) {
         setPipelineError(payload.error || 'Pipeline job could not be canceled.');
@@ -122,16 +127,19 @@ export const DirectorBoard = () => {
     }
   }, []);
 
-  const sendPreviewTransportCommand = useCallback((
-    command: 'pause' | 'play' | 'seekToSeconds',
-    payload: { seconds?: number } = {},
-  ) => {
-    previewFrameRef.current?.contentWindow?.postMessage({
-      command,
-      ...payload,
-      type: 'reel-preview-transport',
-    }, window.location.origin);
-  }, []);
+  const sendPreviewTransportCommand = useCallback(
+    (command: 'pause' | 'play' | 'seekToSeconds', payload: { seconds?: number } = {}) => {
+      previewFrameRef.current?.contentWindow?.postMessage(
+        {
+          command,
+          ...payload,
+          type: 'reel-preview-transport',
+        },
+        window.location.origin,
+      );
+    },
+    [],
+  );
 
   const togglePreviewPlayback = useCallback(() => {
     const nextIsPlaying = !previewIsPlaying;
@@ -196,10 +204,14 @@ export const DirectorBoard = () => {
       <section className="preview-pane">
         <div className="preview-topbar">
           <div>
-            <span className="eyebrow">shot {activeShot.number} / {frameRange(activeShot)}</span>
+            <span className="eyebrow">
+              shot {activeShot.number} / {frameRange(activeShot)}
+            </span>
             <h1>{activeShot.title}</h1>
           </div>
-          <button type="button" onClick={togglePreviewPlayback}>{previewIsPlaying ? 'Pause' : 'Play'}</button>
+          <button type="button" onClick={togglePreviewPlayback}>
+            {previewIsPlaying ? 'Pause' : 'Play'}
+          </button>
         </div>
         <section className="shot-inspector" aria-label="Selected shot overview">
           <div className="inspector-primary">
@@ -218,7 +230,9 @@ export const DirectorBoard = () => {
             </div>
             <div>
               <dt>Timecode</dt>
-              <dd>{timecode(activeShot.startFrame)} - {timecode(activeEndFrame)}</dd>
+              <dd>
+                {timecode(activeShot.startFrame)} - {timecode(activeEndFrame)}
+              </dd>
             </div>
             <div>
               <dt>Playback</dt>
@@ -238,12 +252,16 @@ export const DirectorBoard = () => {
       <aside className="director-rail">
         <div className="director-head">
           <span>reelengine demo film</span>
-          <small>{secondsLabel(TOTAL_FRAMES)} / {FPS}fps</small>
+          <small>
+            {secondsLabel(TOTAL_FRAMES)} / {FPS}fps
+          </small>
         </div>
         <section className="pipeline-panel" aria-label="Render pipeline" aria-busy={pipelineIsRunning}>
           <div className="pipeline-head">
             <span>Export</span>
-            <small>{pipelineStatusLabel} / {pipelineElapsed}</small>
+            <small>
+              {pipelineStatusLabel} / {pipelineElapsed}
+            </small>
           </div>
           <div className="pipeline-actions export-grid">
             <button

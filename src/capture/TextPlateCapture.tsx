@@ -4,7 +4,7 @@ const getCopy = () => {
   const params = new URLSearchParams(window.location.search);
   return {
     kicker: params.get('kicker') ?? '',
-    copy: params.get('copy') ?? "Ask anything.",
+    copy: params.get('copy') ?? 'Ask anything.',
     mode: params.get('mode') ?? 'statement',
   };
 };

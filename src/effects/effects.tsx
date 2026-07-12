@@ -1,4 +1,3 @@
-import React from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 /**
@@ -49,10 +48,15 @@ export const mulberry32 = (seed: number) => {
  */
 export const beatAmplitude = (
   frame: number,
-  { bpm = 120, fps = 30, attack = 0.08, decay = 0.55 }: { bpm?: number; fps?: number; attack?: number; decay?: number } = {},
+  {
+    bpm = 120,
+    fps = 30,
+    attack = 0.08,
+    decay = 0.55,
+  }: { bpm?: number; fps?: number; attack?: number; decay?: number } = {},
 ) => {
   const beatFrames = (60 / bpm) * fps;
-  const phase = ((frame % beatFrames) + beatFrames) % beatFrames / beatFrames;
+  const phase = (((frame % beatFrames) + beatFrames) % beatFrames) / beatFrames;
   const env = phase < attack ? phase / attack : Math.max(0, 1 - (phase - attack) / decay);
   return clamp(env);
 };
@@ -107,15 +111,31 @@ export const Chromatic = ({
   id?: string;
   style?: CSSProperties;
 }) => {
+  void frame; // kept in the signature for the "every effect takes frame" contract; unused here
   const off = amount + pulse * amount * 3;
   return (
     <div style={{ position: 'relative', ...style }}>
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden>
         <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
-          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+            result="r"
+          />
           <feOffset in="r" dx={-off} dy={0} result="rO" />
-          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
-          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+            result="g"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+            result="b"
+          />
           <feOffset in="b" dx={off} dy={0} result="bO" />
           <feBlend in="rO" in2="g" mode="screen" result="rg" />
           <feBlend in="rg" in2="bO" mode="screen" />
@@ -197,10 +217,24 @@ export const Grain = ({
 }) => (
   <svg
     aria-hidden
-    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity, mixBlendMode: blendMode, pointerEvents: 'none' }}
+    style={{
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      opacity,
+      mixBlendMode: blendMode,
+      pointerEvents: 'none',
+    }}
   >
     <filter id={id}>
-      <feTurbulence type="fractalNoise" baseFrequency={frequency} numOctaves={2} seed={Math.floor(frame) % 137} stitchTiles="stitch" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency={frequency}
+        numOctaves={2}
+        seed={Math.floor(frame) % 137}
+        stitchTiles="stitch"
+      />
     </filter>
     <rect width="100%" height="100%" filter={`url(#${id})`} />
   </svg>
@@ -301,7 +335,17 @@ export const PathDraw = ({
 }) => {
   const progress = easeInOutCubic((frame - start) / duration);
   return (
-    <svg viewBox={viewBox} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', ...style }}>
+    <svg
+      viewBox={viewBox}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        ...style,
+      }}
+    >
       <path
         d={d}
         fill="none"

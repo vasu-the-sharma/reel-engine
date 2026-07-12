@@ -281,7 +281,13 @@ export const ConversationCapture = () => {
         <div id="input-bar">
           <div className="input-wrap" data-shot-element="chatbar">
             <div className="agent-attach">
-              <button id="attach-btn" className="attach-btn" type="button" aria-label="Add" aria-expanded="false">
+              <button
+                id="attach-btn"
+                className="attach-btn"
+                type="button"
+                aria-label="Add"
+                aria-expanded="false"
+              >
                 <CaptureSfSymbol name="plus" />
               </button>
               <div className="attach-menu" role="menu" aria-label="Add" hidden>
@@ -297,20 +303,43 @@ export const ConversationCapture = () => {
                     <span>Files</span>
                   </span>
                 </button>
-                <button className="attach-menu-row" type="button" role="menuitem" aria-label="Open personalization">
+                <button
+                  className="attach-menu-row"
+                  type="button"
+                  role="menuitem"
+                  aria-label="Open personalization"
+                >
                   <span className="attach-menu-main">
                     <CaptureSfSymbol name="person" className="attach-menu-icon" />
                     <span>Personalization</span>
                   </span>
-                  <span className="attach-switch" role="switch" aria-checked="false" aria-label="Personalization" />
+                  <span
+                    className="attach-switch"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="Personalization"
+                  />
                 </button>
               </div>
             </div>
-            <textarea id="chat-input" rows={1} placeholder="Ask anything" autoComplete="off" value={inputValue} readOnly />
+            <textarea
+              id="chat-input"
+              rows={1}
+              placeholder="Ask anything"
+              autoComplete="off"
+              value={inputValue}
+              readOnly
+            />
             <button id="stop-btn" className="stop-btn hidden" type="button" aria-label="Stop response">
               <CaptureSfSymbol name="stop" />
             </button>
-            <button id="send-btn" className={sendEnabled ? 'send-btn visible' : 'send-btn'} type="button" aria-label="Send message" aria-disabled={!sendEnabled}>
+            <button
+              id="send-btn"
+              className={sendEnabled ? 'send-btn visible' : 'send-btn'}
+              type="button"
+              aria-label="Send message"
+              aria-disabled={!sendEnabled}
+            >
               <CaptureSfSymbol name="send" />
             </button>
           </div>

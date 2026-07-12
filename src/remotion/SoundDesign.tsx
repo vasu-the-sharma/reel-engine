@@ -8,7 +8,11 @@ export const SoundDesign = () => (
   <>
     {SOUND_DESIGN_CUES.map((cue) => (
       <Sequence key={`${cue.description}-${cue.frame}`} from={cue.frame} layout="none">
-        <Audio name={cue.description} src={staticFile(sfxPath(cue.asset).replace(/^\//, ''))} volume={cue.volume} />
+        <Audio
+          name={cue.description}
+          src={staticFile(sfxPath(cue.asset).replace(/^\//, ''))}
+          volume={cue.volume}
+        />
       </Sequence>
     ))}
   </>

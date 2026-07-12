@@ -46,7 +46,7 @@ export const SHOTS: Shot[] = layoutShots([
     durationFrames: 75,
     targetState: 'Kicker + headline fade/rise on a white plate',
     surfaceId: 'typography',
-    copy: { kicker: 'reelengine', text: "A deterministic motion-graphics\nrender pipeline." },
+    copy: { kicker: 'reelengine', text: 'A deterministic motion-graphics\nrender pipeline.' },
   },
   {
     id: 'kinetic-type',

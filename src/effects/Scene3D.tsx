@@ -25,7 +25,13 @@ const Knot = ({ frame, color, emissive }: { frame: number; color: string; emissi
   return (
     <mesh rotation={[r * 0.8, r, r * 0.3]}>
       <torusKnotGeometry args={[1.1, 0.36, 240, 36]} />
-      <meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={0.55} metalness={0.85} roughness={0.18} />
+      <meshStandardMaterial
+        color={color}
+        emissive={emissive}
+        emissiveIntensity={0.55}
+        metalness={0.85}
+        roughness={0.18}
+      />
     </mesh>
   );
 };

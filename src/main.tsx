@@ -46,9 +46,7 @@ const ShotListManifest = () => (
               <div style={{ color: '#6b6b70', fontSize: 14, lineHeight: 1.45, marginTop: 4 }}>
                 {frameRange(shot)} / {secondsLabel(shot.durationFrames)} / {shot.targetState}
               </div>
-              <div style={{ color: '#8a8a8f', fontSize: 13, marginTop: 4 }}>
-                {timecode(shot.startFrame)}
-              </div>
+              <div style={{ color: '#8a8a8f', fontSize: 13, marginTop: 4 }}>{timecode(shot.startFrame)}</div>
             </div>
           </article>
         ))}

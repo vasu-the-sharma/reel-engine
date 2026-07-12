@@ -24,7 +24,15 @@ export const TitleCard = ({ frame, kicker, text }: TitleCardProps) => {
       }}
     >
       <style>{fontCss}</style>
-      <div style={{ display: 'grid', gap: 18, width: 'min(1200px, 82vw)', textAlign: 'center', justifyItems: 'center' }}>
+      <div
+        style={{
+          display: 'grid',
+          gap: 18,
+          width: 'min(1200px, 82vw)',
+          textAlign: 'center',
+          justifyItems: 'center',
+        }}
+      >
         {kicker ? (
           <span
             style={{

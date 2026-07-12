@@ -5,7 +5,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
-import { isPipelineActionId, PIPELINE_ACTIONS, type PipelineActionId, type PipelineStep } from './scripts/pipeline-actions';
+import {
+  isPipelineActionId,
+  PIPELINE_ACTIONS,
+  type PipelineActionId,
+  type PipelineStep,
+} from './scripts/pipeline-actions';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = __dirname;
@@ -88,19 +93,15 @@ const audioNoStorePlugin = (): Plugin => ({
 
       const [, startValue, endValue] = match;
       const suffixLength = startValue === '' ? Number(endValue) : Number.NaN;
-      const start = startValue === ''
-        ? Math.max(0, stat.size - suffixLength)
-        : Number(startValue);
-      const end = endValue === '' || startValue === ''
-        ? stat.size - 1
-        : Number(endValue);
+      const start = startValue === '' ? Math.max(0, stat.size - suffixLength) : Number(startValue);
+      const end = endValue === '' || startValue === '' ? stat.size - 1 : Number(endValue);
 
       if (
-        !Number.isFinite(start)
-        || !Number.isFinite(end)
-        || start < 0
-        || end < start
-        || start >= stat.size
+        !Number.isFinite(start) ||
+        !Number.isFinite(end) ||
+        start < 0 ||
+        end < start ||
+        start >= stat.size
       ) {
         res.statusCode = 416;
         res.setHeader('Content-Range', `bytes */${stat.size}`);
@@ -141,22 +142,24 @@ type PipelineJob = {
 const MAX_PIPELINE_LOG_LINES = 500;
 const renderOutputRoot = path.resolve(projectRoot, 'renders');
 
-const serializePipelineJob = (job: PipelineJob | null) => job
-  ? {
-      action: job.action,
-      completedAt: job.completedAt,
-      exitCode: job.exitCode,
-      id: job.id,
-      label: job.label,
-      logs: job.logs,
-      downloadUrl: job.status === 'completed' && job.outputPath ? '/__reel-pipeline/download' : undefined,
-      outputName: job.outputPath ? path.basename(job.outputPath) : undefined,
-      startedAt: job.startedAt,
-      status: job.status,
-      stepLabel: job.stepLabel,
-    }
-  : null;
+const serializePipelineJob = (job: PipelineJob | null) =>
+  job
+    ? {
+        action: job.action,
+        completedAt: job.completedAt,
+        exitCode: job.exitCode,
+        id: job.id,
+        label: job.label,
+        logs: job.logs,
+        downloadUrl: job.status === 'completed' && job.outputPath ? '/__reel-pipeline/download' : undefined,
+        outputName: job.outputPath ? path.basename(job.outputPath) : undefined,
+        startedAt: job.startedAt,
+        status: job.status,
+        stepLabel: job.stepLabel,
+      }
+    : null;
 
+// eslint-disable-next-line no-control-regex -- \x1B is the ANSI escape byte we're stripping
 const stripAnsi = (value: string) => value.replace(/\x1B\[[0-?]*[ -/]*[@-~]/g, '');
 
 const appendPipelineLog = (job: PipelineJob, chunk: string) => {
@@ -174,10 +177,12 @@ const appendPipelineLog = (job: PipelineJob, chunk: string) => {
 
 const isLocalPipelineRequest = (req: IncomingMessage) => {
   const address = req.socket.remoteAddress || '';
-  return address === '127.0.0.1'
-    || address === '::1'
-    || address === '::ffff:127.0.0.1'
-    || address.startsWith('::ffff:127.');
+  return (
+    address === '127.0.0.1' ||
+    address === '::1' ||
+    address === '::ffff:127.0.0.1' ||
+    address.startsWith('::ffff:127.')
+  );
 };
 
 const readRequestBody = async (req: IncomingMessage) => {
@@ -355,12 +360,15 @@ const reelPipelinePlugin = (): Plugin => {
 
         if (req.method === 'POST' && url.pathname === '/__reel-pipeline/run') {
           if (currentJob?.status === 'running') {
-            sendJson(res, 409, { error: `${currentJob.label} is already running.`, job: serializePipelineJob(currentJob) });
+            sendJson(res, 409, {
+              error: `${currentJob.label} is already running.`,
+              job: serializePipelineJob(currentJob),
+            });
             return;
           }
 
           const body = await readRequestBody(req);
-          const parsed = body ? JSON.parse(body) as { action?: string } : {};
+          const parsed = body ? (JSON.parse(body) as { action?: string }) : {};
           const actionId = parsed.action;
 
           if (!actionId || !isPipelineActionId(actionId)) {

@@ -1,0 +1,6 @@
+dist
+renders
+captures
+tmp
+node_modules
+package-lock.json
